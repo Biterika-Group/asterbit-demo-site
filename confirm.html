@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Подтверждение — DemoShop</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>DemoShop</b><a href="index.html">Регистрация</a><a href="inbox.html">Почта</a><a href="login.html">Вход</a></header>
+<main>
+<h1>Подтвердите почту</h1><p class="sub" id="to">Мы отправили код на вашу почту</p>
+<label for="code">Код из письма</label><input type="text" id="code" name="code" placeholder="6 цифр" autocomplete="off"><div class="err" id="e-code"></div>
+<button id="confirm">Подтвердить</button>
+<p class="muted">Письмо можно посмотреть на странице <a href="inbox.html">Почта</a></p>
+</main>
+<script>
+const p = JSON.parse(sessionStorage.getItem('pending') || 'null');
+if (!p) location.href = 'index.html';
+else document.getElementById('to').textContent = 'Мы отправили код на ' + p.email;
+document.getElementById('confirm').onclick = () => {
+  if (document.getElementById('code').value.trim() !== p.code) { document.getElementById('e-code').textContent = 'Неверный код'; return; }
+  const acc = JSON.parse(localStorage.getItem('demo_accounts') || '{}');
+  const id = 'U' + Math.floor(10000 + Math.random() * 90000);
+  acc[p.email] = { id, name: p.name, password: p.password };
+  localStorage.setItem('demo_accounts', JSON.stringify(acc));
+  sessionStorage.setItem('done', JSON.stringify({ id, name: p.name, email: p.email }));
+  location.href = 'done.html';
+};
+</script></body></html>

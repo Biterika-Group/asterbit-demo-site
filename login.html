@@ -1,0 +1,12 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Вход — DemoShop</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>DemoShop</b><a href="index.html">Регистрация</a><a href="inbox.html">Почта</a><a href="login.html">Вход</a></header>
+<main><h1>Вход</h1>
+<label for="email">Email</label><input type="email" id="email"><label for="password">Пароль</label><input type="password" id="password">
+<div class="err" id="e"></div><button id="go">Войти</button><div id="ok" class="ok" style="display:none;margin-top:14px">Вы вошли как <b id="who"></b></div></main>
+<script>
+document.getElementById('go').onclick = () => {
+  const acc = JSON.parse(localStorage.getItem('demo_accounts') || '{}')[document.getElementById('email').value.trim().toLowerCase()];
+  if (!acc || acc.password !== document.getElementById('password').value) { document.getElementById('e').textContent = 'Неверный email или пароль'; return; }
+  document.getElementById('who').textContent = acc.name + ' (' + acc.id + ')'; document.getElementById('ok').style.display = 'block';
+};
+</script></body></html>

@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Регистрация — DemoShop</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>DemoShop</b><a href="index.html">Регистрация</a><a href="inbox.html">Почта</a><a href="login.html">Вход</a></header>
+<main>
+<h1>Создать аккаунт</h1><p class="sub">Тестовый сайт для отладки сценариев Asterbit</p>
+<form id="f" novalidate>
+<label for="name">Имя</label><input type="text" id="name" name="name" placeholder="Иван" autocomplete="off"><div class="err" id="e-name"></div>
+<label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="off"><div class="err" id="e-email"></div>
+<label for="password">Пароль</label><input type="password" id="password" name="password" placeholder="не меньше 8 символов"><div class="err" id="e-password"></div>
+<label for="password2">Повторите пароль</label><input type="password" id="password2" name="password2"><div class="err" id="e-password2"></div>
+<label for="country">Страна</label><select id="country" name="country"><option value="">— выберите —</option><option value="ru">Россия</option><option value="by">Беларусь</option><option value="kz">Казахстан</option><option value="us">США</option></select><div class="err" id="e-country"></div>
+<label for="birth">Дата рождения</label><input type="date" id="birth" name="birth"><div class="err" id="e-birth"></div>
+<div class="row"><input type="checkbox" id="terms" name="terms"><label for="terms">Согласен с правилами сайта</label></div><div class="err" id="e-terms"></div>
+<button type="submit" id="submit">Создать аккаунт</button>
+</form>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const accounts = () => JSON.parse(localStorage.getItem('demo_accounts') || '{}');
+$('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.querySelectorAll('.err').forEach((x) => (x.textContent = ''));
+  const v = (id) => $(id).value.trim();
+  let bad = false; const err = (id, t) => { $('e-' + id).textContent = t; bad = true; };
+  if (v('name').length < 2) err('name', 'Укажите имя');
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v('email'))) err('email', 'Неверный email');
+  else if (accounts()[v('email').toLowerCase()] || /taken/i.test(v('email'))) err('email', 'Этот email уже занят');
+  if (v('password').length < 8) err('password', 'Пароль — не меньше 8 символов');
+  if (v('password') !== v('password2')) err('password2', 'Пароли не совпадают');
+  if (!v('country')) err('country', 'Выберите страну');
+  if (!v('birth')) err('birth', 'Укажите дату рождения');
+  if (!$('terms').checked) err('terms', 'Нужно согласиться с правилами');
+  if (bad) return;
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  const mail = JSON.parse(localStorage.getItem('demo_mail') || '[]');
+  mail.unshift({ to: v('email').toLowerCase(), subject: 'Код подтверждения DemoShop', text: 'Ваш код подтверждения: ' + code, at: Date.now() });
+  localStorage.setItem('demo_mail', JSON.stringify(mail));
+  sessionStorage.setItem('pending', JSON.stringify({ name: v('name'), email: v('email').toLowerCase(), password: v('password'), code }));
+  setTimeout(() => (location.href = 'confirm.html'), 600 + Math.random() * 900); // как будто сервер думает
+});
+</script></body></html>

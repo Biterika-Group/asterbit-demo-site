@@ -1,0 +1,5 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Готово — DemoShop</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>DemoShop</b><a href="index.html">Регистрация</a><a href="inbox.html">Почта</a><a href="login.html">Вход</a></header>
+<main><div class="ok"><h1>Аккаунт создан</h1><p>Добро пожаловать, <b id="name"></b>!</p><p>ID аккаунта: <b id="account-id"></b></p><p class="muted" id="email"></p></div></main>
+<script>const d = JSON.parse(sessionStorage.getItem('done') || '{}'); document.getElementById('name').textContent = d.name || ''; document.getElementById('account-id').textContent = d.id || ''; document.getElementById('email').textContent = d.email || '';</script>
+</body></html>
